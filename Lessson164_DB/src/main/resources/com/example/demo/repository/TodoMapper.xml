@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.repository.TodoMapper">
+	
+	<select id="getList" resultType="com.example.demo.schemas.Todo">
+    select * from todoDB
+    <where>
+        <if test="status != null">
+            and status = #{status}
+        </if>
+        
+        <if test="title != null and title != ''">
+            and title like concat('%', #{title}, '%')
+        </if>
+    </where>
+</select>
+
+	<insert id="add" parameterType="com.example.demo.schemas.Todo"
+		useGeneratedKeys="true" keyProperty="id">
+		insert into
+		todoDB(title,status,details)
+		values(#{title},#{status},#{details})
+	</insert>
+
+	<select id="getOne" resultType="com.example.demo.schemas.Todo">
+		select *
+		from todoDB
+		where id=#{id}
+	</select>
+
+	<delete id="delete" parameterType="int">
+		delete from todoDB
+		where
+		id=#{id}
+	</delete>
+
+	<update id="update" parameterType="map">
+		update todoDB
+		set
+		title=#{form.title},status=#{form.status},details=#{form.details}
+		where id=#{id}
+	</update>
+
+
+</mapper>
